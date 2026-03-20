@@ -1,0 +1,18 @@
+DTG-BlockFL 历史快速说明（保留归档）
+
+如果你是第一次打开这个项目，建议按下面顺序阅读：
+
+1. README.md
+2. docs/README.md
+3. WINDOWS_中文友好_使用说明.md
+4. PROJECT_OVERVIEW_CN.md
+5. CODEBASE_GUIDE_CN.md
+6. EXPERIMENT_PORTFOLIO_CN.md
+7. EXPERIMENT_MATRIX_CN.md
+8. REPRODUCIBILITY_CHECKLIST_CN.md
+
+如果你正在准备公开发布或仓库展示，再看：
+- RELEASE_ASSETS_GUIDE.md
+- REPOSITORY_PROFILE_SUGGESTIONS.md
+- releases/RELEASE_TEMPLATE_v12.md
+- assets/README.md

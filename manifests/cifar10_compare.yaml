@@ -1,0 +1,28 @@
+base_config: configs/cifar10_labelflip.yaml
+seeds: [1, 2, 3]
+common_overrides:
+  federated.rounds: 30
+experiments:
+  - name: dtg_label_flip
+    overrides:
+      defense.name: dtg_blockfl
+      attack.name: label_flip
+  - name: dtg_model_replacement
+    overrides:
+      defense.name: dtg_blockfl
+      attack.name: model_replacement
+      attack.params.replacement_scale: 12.0
+  - name: dtg_slow_drift
+    overrides:
+      defense.name: dtg_blockfl
+      attack.name: slow_drift
+      attack.params.start_amp: 0.15
+      attack.params.end_amp: 0.25
+  - name: d_byz_sgdm
+    overrides:
+      defense.name: d_byz_sgdm
+      attack.name: label_flip
+  - name: fltrust
+    overrides:
+      defense.name: fltrust
+      attack.name: label_flip

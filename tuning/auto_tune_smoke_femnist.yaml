@@ -1,0 +1,67 @@
+random_seed: 42
+output_root: outputs/tuning/auto_tune_smoke_femnist
+
+global:
+  force_device: cpu
+  max_workers: 1
+  score:
+    terms:
+      - metric: final_robust_accuracy
+        weight: 1.0
+        goal: max
+      - metric: final_trust_gap
+        weight: 0.25
+        goal: max
+      - metric: final_effective_malicious_weight
+        weight: 0.25
+        goal: min
+      - metric: avg_extra_server_time_ms
+        weight: 0.01
+        goal: min
+  constraints: []
+
+stages:
+  - name: stage0_coarse
+    mode: grid
+    base_config: configs/smoke_femnist_dtg.yaml
+    seeds: [41]
+    common_overrides:
+      checkpoint.enabled: false
+      audit.enabled: true
+    search_space:
+      defense.params.rho: [0.75, 0.80]
+      defense.params.tau: [0.55, 0.60]
+      defense.params.k: [3]
+      defense.params.eta: [0.10, 0.15]
+    top_k: 3
+
+  - name: stage1_refine
+    mode: refine_topk
+    base_config: configs/smoke_femnist_dtg.yaml
+    seeds: [41, 42]
+    source_stage: stage0_coarse
+    source_top_k: 2
+    strategy: one_at_a_time
+    include_parent: true
+    common_overrides:
+      checkpoint.enabled: false
+      audit.enabled: true
+    refine_keys:
+      defense.params.rho:
+        deltas: [-0.05, 0.0, 0.05]
+        min: 0.60
+        max: 0.95
+      defense.params.tau:
+        deltas: [-0.05, 0.0, 0.05]
+        min: 0.40
+        max: 0.85
+      defense.params.eta:
+        deltas: [-0.05, 0.0, 0.05]
+        min: 0.05
+        max: 0.30
+      defense.params.k:
+        deltas: [-1, 0, 1]
+        min: 2
+        max: 5
+        cast: int
+    top_k: 2

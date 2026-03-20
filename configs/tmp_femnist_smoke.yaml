@@ -1,0 +1,63 @@
+seed: 42
+experiment_name: tmp_femnist_smoke
+device: cpu
+dataset:
+  name: femnist
+  root: ./data/raw
+  num_classes: 62
+  image_size: 28
+  channels: 1
+  femnist:
+    user_sampling: random_n
+    min_samples_per_user: 1
+    fixed_users: []
+model:
+  name: cnn4
+federated:
+  num_clients: 5
+  participation_rate: 0.4
+  local_epochs: 1
+  batch_size: 8
+  rounds: 1
+  optimizer: sgd
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+partition:
+  type: femnist_leaf
+  alpha: 0.3
+attack:
+  name: label_flip
+  malicious_ratio: 0.2
+  params:
+    mode: cyclic
+defense:
+  name: dtg_blockfl
+  params:
+    rho: 0.8
+    tau: 0.6
+    k: 5
+    kappa: 1.0
+    b: 0.0
+    eta: 0.15
+    alpha: 0.45
+    beta: 0.35
+    gamma: 0.2
+    lambda_weights:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    temporal_window: 3
+    eps: 1.0e-08
+    init_trust: 0.5
+audit:
+  enabled: false
+  mode: pseudo_chain
+eval:
+  clean: true
+  backdoor: false
+checkpoint:
+  enabled: false
+  every_rounds: 10
+  dir: outputs/ckpts

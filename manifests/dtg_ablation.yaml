@@ -1,0 +1,22 @@
+base_config: configs/dtg_ablation.yaml
+seeds: [1, 2, 3]
+common_overrides:
+  federated.rounds: 20
+experiments:
+  - name: full
+    overrides: {}
+  - name: wo_detection
+    overrides:
+      defense.params.use_detection: false
+  - name: wo_graph
+    overrides:
+      defense.params.use_graph: false
+  - name: wo_history
+    overrides:
+      defense.params.use_history: false
+  - name: wo_hard_filter
+    overrides:
+      defense.params.use_hard_filter: false
+  - name: wo_blockchain
+    overrides:
+      audit.enabled: false

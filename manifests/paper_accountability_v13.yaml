@@ -1,0 +1,23 @@
+base_config: configs/cifar10_stealth_backdoor.yaml
+seeds:
+- 41
+- 42
+- 43
+- 44
+- 45
+common_overrides:
+  checkpoint.enabled: true
+  checkpoint.every_rounds: 20
+experiments:
+- name: dtg_with_audit
+  overrides:
+    defense.name: dtg_blockfl
+    audit.enabled: true
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+- name: dtg_without_audit
+  overrides:
+    defense.name: dtg_blockfl
+    audit.enabled: false
+    attack.name: stealth_backdoor
+    eval.backdoor: true

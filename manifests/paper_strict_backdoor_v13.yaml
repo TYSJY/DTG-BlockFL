@@ -1,0 +1,59 @@
+base_config: configs/cifar10_stealth_backdoor.yaml
+seeds:
+- 41
+- 42
+- 43
+- 44
+- 45
+common_overrides:
+  checkpoint.enabled: true
+  checkpoint.every_rounds: 25
+experiments:
+- name: cifar10_strict_fldetector
+  base_config: configs/cifar10_stealth_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    defense.name: fldetector
+    eval.backdoor: true
+- name: cifar10_strict_alignins
+  base_config: configs/cifar10_stealth_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    defense.name: alignins
+    eval.backdoor: true
+- name: cifar10_strict_mars
+  base_config: configs/cifar10_stealth_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    defense.name: mars
+    eval.backdoor: true
+- name: cifar10_strict_dtg_blockfl
+  base_config: configs/cifar10_stealth_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    defense.name: dtg_blockfl
+    eval.backdoor: true
+- name: cifar100_strict_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    defense.name: fldetector
+    eval.backdoor: true
+- name: cifar100_strict_alignins
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    defense.name: alignins
+    eval.backdoor: true
+- name: cifar100_strict_mars
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    defense.name: mars
+    eval.backdoor: true
+- name: cifar100_strict_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    defense.name: dtg_blockfl
+    eval.backdoor: true

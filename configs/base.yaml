@@ -1,0 +1,67 @@
+seed: 42
+device: cuda
+
+output_dir: outputs
+
+experiment_name: base_experiment
+
+model:
+  name: cnn2
+
+dataset:
+  name: mnist
+  root: ./data/raw
+  num_classes: 10
+  image_size: 28
+  femnist:
+    user_sampling: random_n
+    min_samples_per_user: 20
+    fixed_users: []
+
+partition:
+  type: dirichlet
+  alpha: 0.3
+
+federated:
+  num_clients: 50
+  participation_rate: 0.2
+  local_epochs: 2
+  batch_size: 64
+  rounds: 100
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+
+attack:
+  name: none
+  malicious_ratio: 0.0
+  params: {}
+
+defense:
+  name: fedavg
+  params:
+    rho: 0.80
+    tau: 0.60
+    k: 5
+    kappa: 1.0
+    b: 0.0
+    eta: 0.15
+    alpha: 0.45
+    beta: 0.35
+    gamma: 0.20
+    lambda_weights: [0.20, 0.20, 0.20, 0.20, 0.20]
+    temporal_window: 3
+    eps: 1.0e-8
+    init_trust: 0.5
+
+audit:
+  enabled: true
+  mode: pseudo_chain
+
+eval:
+  backdoor: false
+
+checkpoint:
+  enabled: false
+  every_rounds: 10
+  dir: outputs/ckpts

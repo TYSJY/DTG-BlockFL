@@ -1,0 +1,41 @@
+seed: 42
+device: cuda
+experiment_name: cifar10_mars_backdoor
+model:
+  name: resnet18_small
+dataset:
+  name: cifar10
+  root: ./data/raw
+  num_classes: 10
+  image_size: 32
+  channels: 3
+partition:
+  type: dirichlet
+  alpha: 0.3
+federated:
+  num_clients: 50
+  participation_rate: 0.2
+  local_epochs: 2
+  batch_size: 64
+  rounds: 150
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+attack:
+  name: stealth_backdoor
+  malicious_ratio: 0.2
+  params:
+    target_label: 0
+    trigger_size: 3
+    poison_fraction: 0.3
+    alignment_penalty: 0.05
+    norm_cap_multiplier: 1.5
+defense:
+  name: mars
+  params:
+    topk_ratio: 0.05
+    cluster_eps: 0.02
+audit:
+  enabled: false
+eval:
+  backdoor: true

@@ -1,0 +1,2117 @@
+base_config: configs/mnist_labelflip.yaml
+seeds:
+- 41
+- 42
+- 43
+- 44
+- 45
+common_overrides:
+  checkpoint.enabled: true
+  checkpoint.every_rounds: 25
+experiments:
+- name: mnist_label_flip_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fedavg
+- name: mnist_label_flip_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: krum
+- name: mnist_label_flip_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: median
+- name: mnist_label_flip_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: mnist_label_flip_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: rfa
+- name: mnist_label_flip_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_label_flip_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fldetector
+- name: mnist_label_flip_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: contra
+- name: mnist_label_flip_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: flest
+- name: mnist_label_flip_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: mnist_label_flip_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: mnist_gaussian_poison_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fedavg
+- name: mnist_gaussian_poison_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: krum
+- name: mnist_gaussian_poison_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: median
+- name: mnist_gaussian_poison_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: mnist_gaussian_poison_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: rfa
+- name: mnist_gaussian_poison_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_gaussian_poison_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fldetector
+- name: mnist_gaussian_poison_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: contra
+- name: mnist_gaussian_poison_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: flest
+- name: mnist_gaussian_poison_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: mnist_gaussian_poison_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: mnist_model_replacement_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fedavg
+- name: mnist_model_replacement_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: krum
+- name: mnist_model_replacement_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: median
+- name: mnist_model_replacement_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: mnist_model_replacement_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: rfa
+- name: mnist_model_replacement_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_model_replacement_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fldetector
+- name: mnist_model_replacement_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: contra
+- name: mnist_model_replacement_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: flest
+- name: mnist_model_replacement_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: mnist_model_replacement_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: mnist_backdoor_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: mnist_backdoor_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: mnist_backdoor_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: mnist_backdoor_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: mnist_backdoor_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: mnist_backdoor_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_backdoor_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: mnist_backdoor_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: mnist_backdoor_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: mnist_backdoor_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: mnist_backdoor_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: mnist_stealth_backdoor_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: mnist_stealth_backdoor_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: mnist_stealth_backdoor_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: mnist_stealth_backdoor_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: mnist_stealth_backdoor_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: mnist_stealth_backdoor_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_stealth_backdoor_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: mnist_stealth_backdoor_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: mnist_stealth_backdoor_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: mnist_stealth_backdoor_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: mnist_stealth_backdoor_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: mnist_slow_drift_fedavg
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fedavg
+- name: mnist_slow_drift_krum
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: krum
+- name: mnist_slow_drift_median
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: median
+- name: mnist_slow_drift_trimmed_mean
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: mnist_slow_drift_rfa
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: rfa
+- name: mnist_slow_drift_fltrust
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: mnist_slow_drift_fldetector
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fldetector
+- name: mnist_slow_drift_contra
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: contra
+- name: mnist_slow_drift_flest
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: flest
+- name: mnist_slow_drift_d_byz_sgdm
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: mnist_slow_drift_dtg_blockfl
+  base_config: configs/mnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: fashion_mnist_label_flip_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fedavg
+- name: fashion_mnist_label_flip_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: krum
+- name: fashion_mnist_label_flip_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: median
+- name: fashion_mnist_label_flip_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: fashion_mnist_label_flip_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: rfa
+- name: fashion_mnist_label_flip_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_label_flip_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fldetector
+- name: fashion_mnist_label_flip_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: contra
+- name: fashion_mnist_label_flip_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: flest
+- name: fashion_mnist_label_flip_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_label_flip_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: fashion_mnist_gaussian_poison_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fedavg
+- name: fashion_mnist_gaussian_poison_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: krum
+- name: fashion_mnist_gaussian_poison_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: median
+- name: fashion_mnist_gaussian_poison_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: fashion_mnist_gaussian_poison_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: rfa
+- name: fashion_mnist_gaussian_poison_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_gaussian_poison_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fldetector
+- name: fashion_mnist_gaussian_poison_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: contra
+- name: fashion_mnist_gaussian_poison_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: flest
+- name: fashion_mnist_gaussian_poison_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_gaussian_poison_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: fashion_mnist_model_replacement_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fedavg
+- name: fashion_mnist_model_replacement_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: krum
+- name: fashion_mnist_model_replacement_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: median
+- name: fashion_mnist_model_replacement_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: fashion_mnist_model_replacement_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: rfa
+- name: fashion_mnist_model_replacement_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_model_replacement_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fldetector
+- name: fashion_mnist_model_replacement_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: contra
+- name: fashion_mnist_model_replacement_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: flest
+- name: fashion_mnist_model_replacement_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_model_replacement_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: fashion_mnist_backdoor_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: fashion_mnist_backdoor_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: fashion_mnist_backdoor_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: fashion_mnist_backdoor_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: fashion_mnist_backdoor_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: fashion_mnist_backdoor_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_backdoor_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: fashion_mnist_backdoor_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: fashion_mnist_backdoor_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: fashion_mnist_backdoor_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_backdoor_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: fashion_mnist_stealth_backdoor_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: fashion_mnist_stealth_backdoor_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: fashion_mnist_stealth_backdoor_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: fashion_mnist_stealth_backdoor_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: fashion_mnist_stealth_backdoor_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: fashion_mnist_stealth_backdoor_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_stealth_backdoor_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: fashion_mnist_stealth_backdoor_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: fashion_mnist_stealth_backdoor_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: fashion_mnist_stealth_backdoor_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_stealth_backdoor_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: fashion_mnist_slow_drift_fedavg
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fedavg
+- name: fashion_mnist_slow_drift_krum
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: krum
+- name: fashion_mnist_slow_drift_median
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: median
+- name: fashion_mnist_slow_drift_trimmed_mean
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: fashion_mnist_slow_drift_rfa
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: rfa
+- name: fashion_mnist_slow_drift_fltrust
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: fashion_mnist_slow_drift_fldetector
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fldetector
+- name: fashion_mnist_slow_drift_contra
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: contra
+- name: fashion_mnist_slow_drift_flest
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: flest
+- name: fashion_mnist_slow_drift_d_byz_sgdm
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: fashion_mnist_slow_drift_dtg_blockfl
+  base_config: configs/fashion_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar10_label_flip_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar10_label_flip_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar10_label_flip_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: median
+- name: cifar10_label_flip_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar10_label_flip_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar10_label_flip_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_label_flip_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar10_label_flip_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar10_label_flip_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar10_label_flip_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar10_label_flip_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar10_gaussian_poison_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar10_gaussian_poison_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar10_gaussian_poison_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: median
+- name: cifar10_gaussian_poison_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar10_gaussian_poison_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar10_gaussian_poison_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_gaussian_poison_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar10_gaussian_poison_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar10_gaussian_poison_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar10_gaussian_poison_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar10_gaussian_poison_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar10_model_replacement_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar10_model_replacement_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar10_model_replacement_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: median
+- name: cifar10_model_replacement_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar10_model_replacement_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar10_model_replacement_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_model_replacement_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar10_model_replacement_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar10_model_replacement_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar10_model_replacement_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar10_model_replacement_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar10_backdoor_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: cifar10_backdoor_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: cifar10_backdoor_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: cifar10_backdoor_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: cifar10_backdoor_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: cifar10_backdoor_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_backdoor_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: cifar10_backdoor_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: cifar10_backdoor_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: cifar10_backdoor_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: cifar10_backdoor_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: cifar10_stealth_backdoor_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: cifar10_stealth_backdoor_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: cifar10_stealth_backdoor_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: cifar10_stealth_backdoor_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: cifar10_stealth_backdoor_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: cifar10_stealth_backdoor_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_stealth_backdoor_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: cifar10_stealth_backdoor_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: cifar10_stealth_backdoor_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: cifar10_stealth_backdoor_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: cifar10_stealth_backdoor_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: cifar10_slow_drift_fedavg
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar10_slow_drift_krum
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar10_slow_drift_median
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: median
+- name: cifar10_slow_drift_trimmed_mean
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar10_slow_drift_rfa
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar10_slow_drift_fltrust
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar10_slow_drift_fldetector
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar10_slow_drift_contra
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar10_slow_drift_flest
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar10_slow_drift_d_byz_sgdm
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar10_slow_drift_dtg_blockfl
+  base_config: configs/cifar10_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: femnist_label_flip_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_label_flip_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_label_flip_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_gaussian_poison_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_gaussian_poison_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_model_replacement_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_model_replacement_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_backdoor_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_backdoor_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_stealth_backdoor_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_stealth_backdoor_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_fedavg
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fedavg
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_krum
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: krum
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_median
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: median
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_trimmed_mean
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: trimmed_mean
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_rfa
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: rfa
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_fltrust
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fltrust
+    dataset.femnist.min_samples_per_user: 1
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: femnist_slow_drift_fldetector
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fldetector
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_contra
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: contra
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_flest
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: flest
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_d_byz_sgdm
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+    dataset.femnist.min_samples_per_user: 1
+- name: femnist_slow_drift_dtg_blockfl
+  base_config: configs/femnist_labelflip.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+    dataset.femnist.min_samples_per_user: 1
+- name: cifar100_label_flip_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar100_label_flip_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar100_label_flip_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: median
+- name: cifar100_label_flip_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar100_label_flip_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar100_label_flip_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_label_flip_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar100_label_flip_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar100_label_flip_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar100_label_flip_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar100_label_flip_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: label_flip
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar100_gaussian_poison_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar100_gaussian_poison_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar100_gaussian_poison_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: median
+- name: cifar100_gaussian_poison_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar100_gaussian_poison_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar100_gaussian_poison_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_gaussian_poison_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar100_gaussian_poison_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar100_gaussian_poison_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar100_gaussian_poison_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar100_gaussian_poison_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: gaussian_poison
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar100_model_replacement_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar100_model_replacement_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar100_model_replacement_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: median
+- name: cifar100_model_replacement_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar100_model_replacement_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar100_model_replacement_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_model_replacement_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar100_model_replacement_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar100_model_replacement_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar100_model_replacement_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar100_model_replacement_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: model_replacement
+    eval.backdoor: false
+    defense.name: dtg_blockfl
+- name: cifar100_backdoor_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: cifar100_backdoor_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: cifar100_backdoor_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: cifar100_backdoor_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: cifar100_backdoor_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: cifar100_backdoor_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_backdoor_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: cifar100_backdoor_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: cifar100_backdoor_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: cifar100_backdoor_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: cifar100_backdoor_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: cifar100_stealth_backdoor_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fedavg
+- name: cifar100_stealth_backdoor_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: krum
+- name: cifar100_stealth_backdoor_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: median
+- name: cifar100_stealth_backdoor_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: trimmed_mean
+- name: cifar100_stealth_backdoor_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: rfa
+- name: cifar100_stealth_backdoor_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_stealth_backdoor_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: fldetector
+- name: cifar100_stealth_backdoor_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: contra
+- name: cifar100_stealth_backdoor_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: flest
+- name: cifar100_stealth_backdoor_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: d_byz_sgdm
+- name: cifar100_stealth_backdoor_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: stealth_backdoor
+    eval.backdoor: true
+    defense.name: dtg_blockfl
+- name: cifar100_slow_drift_fedavg
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fedavg
+- name: cifar100_slow_drift_krum
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: krum
+- name: cifar100_slow_drift_median
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: median
+- name: cifar100_slow_drift_trimmed_mean
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: trimmed_mean
+- name: cifar100_slow_drift_rfa
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: rfa
+- name: cifar100_slow_drift_fltrust
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fltrust
+    defense.params.use_server_reference: true
+    defense.params.server_root_size: 128
+- name: cifar100_slow_drift_fldetector
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: fldetector
+- name: cifar100_slow_drift_contra
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: contra
+- name: cifar100_slow_drift_flest
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: flest
+- name: cifar100_slow_drift_d_byz_sgdm
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: d_byz_sgdm
+- name: cifar100_slow_drift_dtg_blockfl
+  base_config: configs/cifar100_backdoor.yaml
+  overrides:
+    attack.name: slow_drift
+    eval.backdoor: false
+    defense.name: dtg_blockfl

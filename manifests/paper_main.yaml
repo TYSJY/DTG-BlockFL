@@ -1,0 +1,27 @@
+base_config: configs/mnist_labelflip.yaml
+seeds: [41, 42, 43, 44, 45]
+common_overrides:
+  checkpoint.enabled: true
+  checkpoint.every_rounds: 25
+experiments:
+  - name: mnist_label_flip_dtg
+    base_config: configs/mnist_labelflip.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: fashion_label_flip_dtg
+    base_config: configs/fashion_labelflip.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: cifar10_backdoor_dtg
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: cifar10_stealth_backdoor_dtg
+    base_config: configs/cifar10_stealth_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: cifar100_stealth_backdoor_dtg
+    base_config: configs/cifar100_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: femnist_label_flip_dtg
+    base_config: configs/femnist_labelflip.yaml
+    overrides:
+      defense.name: dtg_blockfl
+      federated.num_clients: 10
+      dataset.femnist.min_samples_per_user: 1

@@ -1,0 +1,21 @@
+DTG-BlockFL GitHub 公开版 v18
+
+这是可直接公开到 GitHub 的整理版。
+
+先看这里：
+- README_CN.md                中文首页
+- README.md                   English homepage
+- docs/README.md              文档导航
+- WIN_MENU.bat                Windows 菜单入口
+
+推荐顺序：
+1. 创建环境
+2. 运行 doctor
+3. 运行 smoke test
+4. 运行 quick manifest
+5. 再做 paper-oriented manifest
+
+说明：
+- outputs/ 仅保留占位，不包含历史运行结果
+- data/raw/ 与 data/processed/ 不包含本地数据
+- 若 Conda 自动检测失败，请设置 DTG_CONDA_HOME

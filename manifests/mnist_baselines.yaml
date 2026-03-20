@@ -1,0 +1,35 @@
+base_config: configs/mnist_labelflip.yaml
+seeds: [1, 2, 3, 4, 5]
+common_overrides:
+  federated.rounds: 20
+experiments:
+  - name: dtg
+    overrides:
+      defense.name: dtg_blockfl
+  - name: fedavg
+    overrides:
+      defense.name: fedavg
+      attack.name: label_flip
+      attack.malicious_ratio: 0.2
+  - name: median
+    overrides:
+      defense.name: median
+  - name: krum
+    overrides:
+      defense.name: krum
+  - name: rfa
+    overrides:
+      defense.name: rfa
+  - name: fltrust
+    overrides:
+      defense.name: fltrust
+  - name: fldetector
+    overrides:
+      defense.name: fldetector
+      defense.params.suspicious_fraction: 0.2
+  - name: flest
+    overrides:
+      defense.name: flest
+  - name: contra
+    overrides:
+      defense.name: contra

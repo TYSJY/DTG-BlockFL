@@ -1,0 +1,44 @@
+base_config: configs/mnist_labelflip.yaml
+seeds: [41, 42, 43]
+common_overrides:
+  federated.rounds: 20
+  federated.local_epochs: 1
+  checkpoint.enabled: false
+experiments:
+  - name: mnist_label_flip_dtg
+    base_config: configs/mnist_labelflip.yaml
+    overrides:
+      federated.num_clients: 20
+      federated.participation_rate: 0.3
+      defense.name: dtg_blockfl
+  - name: mnist_model_replacement_dtg
+    base_config: configs/mnist_labelflip.yaml
+    overrides:
+      federated.num_clients: 20
+      federated.participation_rate: 0.3
+      defense.name: dtg_blockfl
+      attack.name: model_replacement
+      attack.params.replacement_scale: 8.0
+  - name: fashion_label_flip_dtg
+    base_config: configs/fashion_labelflip.yaml
+    overrides:
+      federated.num_clients: 20
+      federated.participation_rate: 0.3
+      defense.name: dtg_blockfl
+  - name: femnist_label_flip_dtg
+    base_config: configs/femnist_labelflip.yaml
+    overrides:
+      federated.num_clients: 10
+      federated.participation_rate: 0.5
+      dataset.femnist.min_samples_per_user: 1
+      defense.name: dtg_blockfl
+  - name: femnist_gaussian_poison_dtg
+    base_config: configs/femnist_labelflip.yaml
+    overrides:
+      federated.num_clients: 10
+      federated.participation_rate: 0.5
+      dataset.femnist.min_samples_per_user: 1
+      defense.name: dtg_blockfl
+      attack.name: gaussian_poison
+      attack.params.std_scale: 0.5
+      attack.params.update_scale: 2.0

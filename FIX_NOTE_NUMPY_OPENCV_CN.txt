@@ -1,0 +1,20 @@
+【fix2 说明】
+
+这次修复的是 CPU/GPU 环境脚本里一个更隐蔽的问题：
+旧版脚本在最后安装了最新版 opencv-python，它会把 NumPy 又升级到 2.x，进而导致 torch / scipy / scikit-learn 与项目不兼容。
+
+本修正版已改为：
+1. 不再安装会强拉 NumPy 2.x 的 OpenCV；
+2. 最后一步再次强制锁定兼容版本；
+3. 若环境里已有 opencv-python / opencv-python-headless，会先卸载。
+
+如果你已经在旧环境里跑过一次 Create or repair CPU env，请先手动执行：
+
+conda activate dtgblockfl
+pip uninstall -y opencv-python opencv-python-headless
+pip install --upgrade --force-reinstall --no-cache-dir numpy==1.26.4 scipy==1.12.0 scikit-learn==1.4.1.post1 pandas==2.2.1 matplotlib==3.8.3
+
+然后再重新运行菜单里的：
+[1] Create or repair CPU env
+[3] CPU doctor
+Smoke test CPU

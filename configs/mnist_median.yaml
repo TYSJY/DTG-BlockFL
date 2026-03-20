@@ -1,0 +1,46 @@
+seed: 42
+experiment_name: mnist_median
+device: cuda
+
+dataset:
+  name: mnist
+  root: ./data/raw
+  num_classes: 10
+  image_size: 28
+  channels: 1
+
+model:
+  name: cnn2
+
+federated:
+  num_clients: 50
+  participation_rate: 0.2
+  local_epochs: 2
+  batch_size: 64
+  rounds: 30
+  optimizer: sgd
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+
+partition:
+  type: dirichlet
+  alpha: 0.3
+
+attack:
+  name: label_flip
+  malicious_ratio: 0.2
+  params:
+    mode: cyclic
+
+defense:
+  name: median
+  params:
+    trim_ratio: 0.2
+
+audit:
+  enabled: false
+
+eval:
+  clean: true
+  backdoor: false

@@ -1,0 +1,42 @@
+seed: 42
+device: cuda
+experiment_name: mnist_fldetector
+model:
+  name: cnn2
+dataset:
+  name: mnist
+  root: ./data/raw
+  num_classes: 10
+  image_size: 28
+  channels: 1
+partition:
+  type: dirichlet
+  alpha: 0.3
+federated:
+  num_clients: 50
+  participation_rate: 0.2
+  local_epochs: 2
+  batch_size: 64
+  rounds: 100
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+attack:
+  name: label_flip
+  malicious_ratio: 0.2
+  params:
+    mode: cyclic
+defense:
+  name: fldetector
+  params:
+    window_size: 5
+    min_rounds_before_detection: 5
+    gap_reference_samples: 8
+    separation_margin: 0.15
+    robust_aggregator: trimmed_mean
+    trim_ratio: 0.2
+    permanent_blacklist: true
+audit:
+  enabled: false
+eval:
+  backdoor: false

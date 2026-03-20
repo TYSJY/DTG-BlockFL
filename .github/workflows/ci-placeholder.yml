@@ -1,0 +1,11 @@
+name: CI Placeholder
+
+on:
+  workflow_dispatch:
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder
+        run: echo "Add repository-specific linting, smoke tests, or packaging checks here."

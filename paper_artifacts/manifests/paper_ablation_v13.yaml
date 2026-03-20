@@ -1,0 +1,34 @@
+base_config: configs/dtg_ablation.yaml
+seeds:
+- 41
+- 42
+- 43
+- 44
+- 45
+common_overrides:
+  checkpoint.enabled: true
+  checkpoint.every_rounds: 20
+experiments:
+- name: full
+  base_config: configs/dtg_ablation.yaml
+  overrides: {}
+- name: w_o_detection
+  base_config: configs/dtg_ablation.yaml
+  overrides:
+    defense.params.use_detection: false
+- name: w_o_graph
+  base_config: configs/dtg_ablation.yaml
+  overrides:
+    defense.params.use_graph: false
+- name: w_o_history
+  base_config: configs/dtg_ablation.yaml
+  overrides:
+    defense.params.use_history: false
+- name: w_o_hard_filter
+  base_config: configs/dtg_ablation.yaml
+  overrides:
+    defense.params.use_hard_filter: false
+- name: w_o_blockchain
+  base_config: configs/dtg_ablation.yaml
+  overrides:
+    audit.enabled: false

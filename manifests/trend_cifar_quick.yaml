@@ -1,0 +1,24 @@
+base_config: configs/cifar10_backdoor.yaml
+seeds: [41, 42, 43]
+common_overrides:
+  federated.rounds: 30
+  federated.local_epochs: 1
+  federated.num_clients: 20
+  federated.participation_rate: 0.3
+  checkpoint.enabled: false
+experiments:
+  - name: cifar10_backdoor_dtg
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: cifar10_backdoor_fedavg
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: fedavg}
+  - name: cifar10_stealth_backdoor_dtg
+    base_config: configs/cifar10_stealth_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: cifar10_alignins
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: alignins}
+  - name: cifar10_mars
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: mars}

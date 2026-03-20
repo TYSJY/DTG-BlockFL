@@ -1,0 +1,25 @@
+base_config: configs/mnist_labelflip.yaml
+seeds: [41, 42, 43]
+common_overrides:
+  federated.rounds: 20
+  federated.local_epochs: 1
+  federated.num_clients: 20
+  federated.participation_rate: 0.3
+  checkpoint.enabled: false
+experiments:
+  - name: fedavg
+    overrides: {defense.name: fedavg}
+  - name: median
+    overrides: {defense.name: median}
+  - name: krum
+    overrides: {defense.name: krum}
+  - name: rfa
+    overrides: {defense.name: rfa}
+  - name: fltrust
+    overrides: {defense.name: fltrust, defense.params.use_server_reference: true, defense.params.server_root_size: 128}
+  - name: fldetector
+    overrides: {defense.name: fldetector, defense.params.suspicious_fraction: 0.2}
+  - name: dtg
+    overrides:
+      defense.name: dtg_blockfl
+      defense.params.temporal_window: 3

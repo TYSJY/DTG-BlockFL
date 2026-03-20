@@ -1,0 +1,18 @@
+base_config: configs/cifar10_stealth_backdoor.yaml
+seeds: [1, 2, 3]
+common_overrides:
+  federated.rounds: 30
+experiments:
+  - name: dtg
+    overrides:
+      defense.name: dtg_blockfl
+  - name: alignins
+    overrides:
+      defense.name: alignins
+  - name: mars
+    overrides:
+      defense.name: mars
+  - name: fldetector
+    overrides:
+      defense.name: fldetector
+      defense.params.suspicious_fraction: 0.2

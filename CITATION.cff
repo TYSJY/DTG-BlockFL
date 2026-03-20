@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "DTG-BlockFL: Dynamic Trust Graph-Driven Secure Federated Learning with Blockchain-Based Traceability"
+message: "If you use this repository, please cite the associated paper and the software release for the exact version you used."
+type: software
+authors:
+  - family-names: Zhan
+    given-names: Zhichao
+abstract: >-
+  Structured research codebase for anomaly-aware, trust-graph-driven secure federated
+  learning with append-only audit logging and reproducible batch execution workflows.
+keywords:
+  - federated learning
+  - byzantine robustness
+  - backdoor defense
+  - trust graph
+  - auditability
+license: MIT
+version: 18.0.0
+date-released: 2026-03-20

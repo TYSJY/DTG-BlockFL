@@ -1,0 +1,12 @@
+这个整理修正版补了两类问题：
+
+1. Validate Project 兼容新旧文档路径，不再因文档分层而误报。
+2. Create/Repair Env 会强制回装 NumPy 1.26.4 / SciPy 1.12 / scikit-learn 1.4.1，避免 NumPy 2.x 兼容错误。
+
+如果你之前已经建过 dtgblockfl 环境，请先在菜单里重新执行：
+[1] Create or repair CPU env
+完成后再跑 Smoke Test。
+
+若仍异常，可手动执行：
+conda activate dtgblockfl
+pip install --upgrade --force-reinstall --no-cache-dir numpy==1.26.4 scipy==1.12.0 scikit-learn==1.4.1.post1 pandas==2.2.1 matplotlib==3.8.3

@@ -1,0 +1,27 @@
+base_config: configs/mnist_labelflip.yaml
+seeds: [41, 42, 43, 44, 45]
+common_overrides:
+  federated.rounds: 30
+experiments:
+  - name: fedavg
+    overrides: {defense.name: fedavg}
+  - name: krum
+    overrides: {defense.name: krum}
+  - name: median
+    overrides: {defense.name: median}
+  - name: trimmed_mean
+    overrides: {defense.name: trimmed_mean}
+  - name: rfa
+    overrides: {defense.name: rfa}
+  - name: fltrust
+    overrides: {defense.name: fltrust, defense.params.use_server_reference: true, defense.params.server_root_size: 128}
+  - name: fldetector
+    overrides: {defense.name: fldetector}
+  - name: contra
+    overrides: {defense.name: contra}
+  - name: flest
+    overrides: {defense.name: flest}
+  - name: d_byz_sgdm
+    overrides: {defense.name: d_byz_sgdm}
+  - name: dtg
+    overrides: {defense.name: dtg_blockfl}

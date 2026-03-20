@@ -1,0 +1,20 @@
+base_config: configs/cifar10_backdoor.yaml
+seeds: [41, 42, 43, 44, 45]
+common_overrides:
+  federated.rounds: 60
+experiments:
+  - name: fldetector
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: fldetector}
+  - name: alignins
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: alignins}
+  - name: mars
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: mars}
+  - name: dtg_cifar10
+    base_config: configs/cifar10_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}
+  - name: dtg_cifar100
+    base_config: configs/cifar100_backdoor.yaml
+    overrides: {defense.name: dtg_blockfl}

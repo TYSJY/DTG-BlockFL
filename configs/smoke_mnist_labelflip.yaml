@@ -1,0 +1,63 @@
+seed: 42
+device: cpu
+experiment_name: smoke_mnist_labelflip_dtg
+
+dataset:
+  name: mnist
+  root: ./data/raw
+  num_classes: 10
+  channels: 1
+
+model:
+  name: cnn2
+
+federated:
+  num_clients: 10
+  participation_rate: 0.3
+  local_epochs: 1
+  batch_size: 8
+  rounds: 2
+  optimizer: sgd
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+
+partition:
+  type: dirichlet
+  alpha: 0.3
+
+attack:
+  name: label_flip
+  malicious_ratio: 0.2
+  params:
+    mode: cyclic
+
+defense:
+  name: dtg_blockfl
+  params:
+    rho: 0.80
+    tau: 0.60
+    k: 3
+    kappa: 1.0
+    b: 0.0
+    eta: 0.15
+    alpha: 0.45
+    beta: 0.35
+    gamma: 0.20
+    lambda_weights: [0.20, 0.20, 0.20, 0.20, 0.20]
+    temporal_window: 3
+    eps: 1.0e-8
+    init_trust: 0.5
+
+audit:
+  enabled: true
+  mode: pseudo_chain
+
+eval:
+  clean: true
+  backdoor: false
+
+checkpoint:
+  enabled: false
+  every_rounds: 1
+  dir: outputs/ckpts
